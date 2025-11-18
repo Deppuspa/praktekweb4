@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Facts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body">
+    <div class = "header">
+        <h1> <span class="emoticon">&#128523;</span> Random Useless Facts </h1>
+    </div>
+    <div class = "container">
+        <div class="intro"></div>
+            <div class="loading" id="loading"> loading...</div>
+            <button class="button" type="button" onclick="getRandomFact()"> 
+                <span class="icon">&#128260;</span> 
+                <span class="text">Get Another Random Facts</span>
+            </button>   
+    </div>
+    <script>
+        function intro(){
+            const Facts= [
+                "koala tidur 22 jam sehari... literally hidup cuman 2 jam",
+                "paus bersin dan semburannya sebesar mobil",
+                "katak gak bisa minum, dia serap air lewat kulit",
+                "koala punya sidik jari mirip manusia",
+                "tumbuhan bisa berkomunikasi lewat akarnya",
+                "waktu terasa lebih cepat saat kita sibuk karena otak skip detail",
+                "bantal tidah pernah nyadar kalo dia dipeluk",
+                "tisu basah itu tisu yang dibasahin",
+                "celana panjang tetap disebut celana panjang meski kamu pendek",
+                "meja belajar tidak bisa belajar"
+            ];
+            const Factsname = Math.floor(Math.random()*Facts.length);
+            return Facts[Factsname];
+        }
+
+        function getRandomFact() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementsByClassName('intro')[0].innerHTML='';
+            setTimeout(function() {
+                document.getElementsByClassName('intro')[0].innerHTML=intro();
+                document.getElementById('loading').style.display='none';
+            }, 2000); 
+        }
+    </script>
+    
+   
+</body>
+</html>
+   
